@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صحي · حاسبة شبكة الصرف الصحي — Eng Amer Karim</title>
+<meta name="description" content="حاسبة صرف صحي: وحدات الصرف من الأجهزة، التصريف باللتر/ثانية، مقاس الماسورة الرأسية والفرعية، قطر التهوية، والميل المطلوب. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="صحي · حاسبة شبكة الصرف الصحي — Eng Amer Karim">
+<meta property="og:description" content="الأجهزة والوحدات — والمقاسات والتهوية.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Sihi/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#det">التفصيل</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">صحي · مواسير</div>
+        <h1>صحي — حاسبة شبكة الصرف الصحي</h1>
+        <p class="lead">عدّ الأجهزة عندك، والحاسبة تجمع وحدات الصرف، وتطلع التصريف باللتر/ثانية، ومقاس الماسورة الرأسية والفرعية، وقطر ماسورة التهوية، والميل المطلوب، وعدد المواسير الرأسية لو المبنى أدوار.</p>
+        <div class="chips">
+          <span class="chip">وحدات الصرف</span>
+          <span class="chip">التصريف</span>
+          <span class="chip">المقاسات</span>
+          <span class="chip">التهوية والميل</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في حمام بأجهزة متصلة بماسورة صرف رأسية وتهوية">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gSky11" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101a22"/><stop offset="1" stop-color="#0c1218"/>
+            </linearGradient>
+            <linearGradient id="gPipe" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8fa3b0"/><stop offset="1" stop-color="#5b7484"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky11)"/>
+          <g id="gRoomS"></g>
+          <g id="gFix"></g>
+          <g id="gPipeG"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مقطع</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>الأجهزة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="bath">حمام واحد</button>
+      <button type="button" data-p="flat">شقة</button>
+      <button type="button" data-p="floor">دور ٤ شقق</button>
+      <button type="button" data-p="building">مبنى ١٢ شقة</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="wc">عدد الكراسي (WC) — ٦ وحدات</label>
+        <div class="row"><input type="range" id="wc" min="0" max="60" step="1" value="2"><input type="number" id="wcN" min="0" max="60" step="1" value="2"><span class="val" id="wcV">٢</span></div>
+      </div>
+      <div class="f">
+        <label for="basin">عدد الأحواض — ٢ وحدة</label>
+        <div class="row"><input type="range" id="basin" min="0" max="60" step="1" value="2"><input type="number" id="basinN" min="0" max="60" step="1" value="2"><span class="val" id="basinV">٢</span></div>
+      </div>
+
+      <div class="f">
+        <label for="bath">عدد البانيو/الدش — ٢ وحدة</label>
+        <div class="row"><input type="range" id="bath" min="0" max="60" step="1" value="1"><input type="number" id="bathN" min="0" max="60" step="1" value="1"><span class="val" id="bathV">١</span></div>
+      </div>
+      <div class="f">
+        <label for="sink">عدد أحواض المطبخ — ٢ وحدة</label>
+        <div class="row"><input type="range" id="sink" min="0" max="60" step="1" value="1"><input type="number" id="sinkN" min="0" max="60" step="1" value="1"><span class="val" id="sinkV">١</span></div>
+      </div>
+
+      <div class="f">
+        <label for="floor">عدد الأرضيات (بلاعة) — ٢ وحدة</label>
+        <div class="row"><input type="range" id="floor" min="0" max="60" step="1" value="2"><input type="number" id="floorN" min="0" max="60" step="1" value="2"><span class="val" id="floorV">٢</span></div>
+      </div>
+      <div class="f">
+        <label for="wm">عدد الغسالات — ٣ وحدات</label>
+        <div class="row"><input type="range" id="wm" min="0" max="30" step="1" value="1"><input type="number" id="wmN" min="0" max="30" step="1" value="1"><span class="val" id="wmV">١</span></div>
+      </div>
+
+      <div class="f">
+        <label for="units">عدد الوحدات المتكررة (شقق/أدوار)</label>
+        <div class="row"><input type="range" id="units" min="1" max="40" step="1" value="1"><input type="number" id="unitsN" min="1" max="40" step="1" value="1"><span class="val" id="unitsV">١</span></div>
+        <span class="hint">نفس مجموعة الأجهزة فوق بتتكرر كام مرة في المبنى.</span>
+      </div>
+      <div class="f">
+        <label for="slope">الميل</label>
+        <select id="slope">
+          <option value="60" selected>١ : ٦٠ (المعتاد)</option>
+          <option value="40">١ : ٤٠ (أسرع)</option>
+          <option value="100">١ : ١٠٠ (الحد الأدنى)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">وحدات الصرف الكلية</div><div class="v" id="oFU">—<span class="u"> وحدة</span></div></div>
+      <div class="kpi"><div class="k">التصريف</div><div class="v" id="oQ">—<span class="u"> لتر/ث</span></div></div>
+      <div class="kpi"><div class="k">الماسورة الرأسية</div><div class="v" id="oStack">—<span class="u"> مم</span></div></div>
+      <div class="kpi"><div class="k">الفرع الرئيسي</div><div class="v" id="oBranch">—<span class="u"> مم</span></div></div>
+      <div class="kpi"><div class="k">ماسورة التهوية</div><div class="v" id="oVent">—<span class="u"> مم</span></div></div>
+      <div class="kpi"><div class="k">وحدات كل مجموعة</div><div class="v" id="oFUu">—<span class="u"> وحدة</span></div></div>
+      <div class="kpi"><div class="k">الميل بالسنتيمتر/متر</div><div class="v" id="oSl">—<span class="u"> سم/م</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على وحدات الصرف القياسية للأجهزة، والتصريف من منحنى هنتر التقريبي، والمقاسات من جدول الوحدات. التصميم النهائي بيحتاج مراجعة الكود المحلي وقطر الماسورة العمومية.</div>
+  </section>
+
+  <section class="blk" id="det">
+    <h2>التفصيل خطوة بخطوة</h2>
+    <p class="muted">وحدات الصرف مش عدد أجهزة — كل جهاز له وزن. الكرسي ٦ وحدات لأنه بيصرف مياه ومواد صلبة مع بعض، والحوض ٢ لأن تصريفه صغير. المجموع هو اللي بيحدد المقاس.</p>
+    <div class="panel" style="padding:6px 14px 14px">
+      <table class="dt" id="detTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>من فين</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>وحدات الصرف:</b> (عدد الكراسي × ٦) + (الأحواض × ٢) + (البانيو × ٢) + (المطبخ × ٢) + (الأرضيات × ٢) + (الغسالات × ٣).</li>
+      <li><b>التكرار:</b> المجموع × عدد الوحدات المتكررة (شقق أو أدوار).</li>
+      <li><b>التصريف:</b> من منحنى هنتر التقريبي: Q = ٠٫١٥ × (الوحدات)^٠٫٧٢ لتر/ثانية.</li>
+      <li><b>المقاسات:</b> من جدول الوحدات — لحد ٨ وحدات ٥٠ مم، لحد ٣٠ وحدة ٧٥ مم، لحد ١٥٠ وحدة ١١٠ مم، لحد ٥٠٠ وحدة ١٦٠ مم، وأكبر من كده ٢٠٠ مم.</li>
+      <li><b>التهوية:</b> ٥٠ مم للمواسير لحد ١١٠، و٧٥ مم لما الماسورة تكبر.</li>
+      <li><b>الميل:</b> ١:٦٠ معناه ١٫٦٧ سم لكل متر، و١:١٠٠ معناه ١ سم لكل متر.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الكرسي ٦ وحدات والحوض ٢؟</summary><p>لأن الوحدة بتقيس الحمل الهيدروليكي واحتمال الانسداد. الكرسي بيصرف تصريف كبير ومتقطع مع مواد صلبة، فبيتحسب أثقل بكتير من حوض صغير.</p></details>
+    <details><summary>ليه فيه ماسورة تهوية؟</summary><p>التهوية بتوازن الضغط في الشبكة. من غيرها، السيفون بيفضى (شفط) وريحة المجاري بترجع للحمام. التهوية بتمنع كده وبتخلي التصريف أسرع.</p></details>
+    <details><summary>الماسورة الرأسية بتبقى أكبر من الفرع ليه؟</summary><p>لأنها بتستقبل تصريف كل الأدوار فوق بعض. الفرع بيخدم شقة واحدة، والرأسية بتخدم المبنى كله.</p></details>
+    <details><summary>الميل ١:١٠٠ كفاية؟</summary><p>ده حد أدنى للمواسير الكبيرة. الميل الأقل بيعمل ترسيب وانسداد. الميل الأكبر أسرع في التصريف لكن بيحتاج عمق حفر أكبر.</p></details>
+    <details><summary>الحساب ده يشمل مياه الأمطار؟</summary><p>لأ، ده صرف صحي فقط. تصريف الأمطار شبكة منفصلة وبتتحسب على شدة المطر ومساحة السطح.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة شبكة الصرف الصحي · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+function clampVal(id,dec){
+  var e=$(id); if(!e) return 0;
+  var v=parseFloat(e.value);
+  if(isNaN(v)) v=(e.defaultValue!==""?parseFloat(e.defaultValue):0)||0;
+  var mn=parseFloat(e.min), mx=parseFloat(e.max);
+  if(isFinite(mn)&&v<mn) v=mn;
+  if(isFinite(mx)&&v>mx) v=mx;
+  e.value=v;
+  var rid=id.replace(/N$/,""), r=$(rid);
+  if(r&&r!==e&&r.type==="range") r.value=v;
+  var vv=$(rid+"V"); if(vv) vv.textContent=ar(v,dec===undefined?0:dec);
+  return v;
+}
+
+function sizeFor(fu){
+  if(fu<=8) return 50;
+  if(fu<=30) return 75;
+  if(fu<=150) return 110;
+  if(fu<=500) return 160;
+  return 200;
+}
+function compute(){
+  var wc=clampVal("wcN"), ba=clampVal("basinN"), bt=clampVal("bathN"), sk=clampVal("sinkN"), fl=clampVal("floorN"), wm=clampVal("wmN");
+  var units=clampVal("unitsN"), slope=parseFloat($("slope").value);
+  var fuUnit=wc*6+ba*2+bt*2+sk*2+fl*2+wm*3;
+  var fu=fuUnit*units;
+  var Q=fu>0? 0.15*Math.pow(fu,0.72) : 0;
+  var stack=sizeFor(fu);
+  var branch=sizeFor(fuUnit);
+  var vent = stack<=110? 50 : 75;
+  var cmPerM=100/slope;
+  var o={wc:wc,basin:ba,bath:bt,sink:sk,floor:fl,wm:wm,units:units,slope:slope,fuUnit:fuUnit,fu:fu,Q:Q,
+    stack:stack,branch:branch,vent:vent,cmPerM:cmPerM};
+  window.__sihi=o;
+
+  $("oFU").innerHTML=ar(fu,0)+'<span class="u"> وحدة</span>';
+  $("oQ").innerHTML=ar(Q,3)+'<span class="u"> لتر/ث</span>';
+  $("oStack").innerHTML=ar(stack,0)+'<span class="u"> مم</span>';
+  $("oBranch").innerHTML=ar(branch,0)+'<span class="u"> مم</span>';
+  $("oVent").innerHTML=ar(vent,0)+'<span class="u"> مم</span>';
+  $("oFUu").innerHTML=ar(fuUnit,0)+'<span class="u"> وحدة</span>';
+  $("oSl").innerHTML=ar(cmPerM,2)+'<span class="u"> سم/م</span>';
+  var st=$("oState"), note=$("note");
+  var noWc = wc===0;
+  if(fu<=0){
+    st.textContent="مفيش أجهزة"; st.style.color="#f0b429";
+    note.className="note warn";
+    note.textContent="محتاج تحدد جهاز واحد على الأقل.";
+  } else if(noWc){
+    st.textContent="سليم — بدون كرسي"; st.style.color="#f0b429";
+    note.className="note";
+    note.textContent="الشبكة فيها أحواض وبانيو بس من غير كرسي، فالماسورة "+ar(branch,0)+" مم كافية. لو فيه كرسي هيزود ٦ وحدات ويغيّر المقاس.";
+  } else {
+    st.textContent="سليم"; st.style.color="#8ff0b8";
+    note.className="note";
+    note.textContent=ar(fu,0)+" وحدة صرف تعطي "+ar(Q,2)+" لتر/ثانية. الماسورة الرأسية "+ar(stack,0)+" مم، والفرع الرئيسي "+ar(branch,0)+" مم، والتهوية "+ar(vent,0)+" مم، والميل "+ar(cmPerM,2)+" سم لكل متر.";
+  }
+  $("sbadge").className="sbadge"+(noWc?" warn":"");
+  $("sbadge").textContent=ar(fu,0)+" وحدة · Ø"+ar(stack,0);
+  drawScene(o);
+  drawTable(o);
+}
+
+var gRoomS=$("gRoomS"), gFix=$("gFix"), gPipeG=$("gPipeG"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gRoomS.textContent=""; gFix.textContent=""; gPipeG.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var x0=46, x1=330, ceilY=52, floorY=262;
+  gRoomS.appendChild(el("rect",{x:x0,y:ceilY,width:x1-x0,height:floorY-ceilY,fill:"#0f1a22"}));
+  gRoomS.appendChild(el("rect",{x:x0,y:floorY,width:x1-x0,height:10,fill:"#1d2830",stroke:"#3d5563","stroke-width":"1"}));
+  /* stack at the right + vent up */
+  var sx=x1-24;
+  gPipeG.appendChild(el("rect",{x:sx-7,y:ceilY-14,width:14,height:floorY-ceilY+20,fill:"url(#gPipe)",stroke:"#a9bcc7","stroke-width":"1"}));
+  gPipeG.appendChild(el("rect",{x:sx-4,y:20,width:8,height:ceilY-30,fill:"#5b7484",stroke:"#8fa3b0","stroke-width":"1"}));
+  gPipeG.appendChild(el("path",{d:"M"+(sx-9)+" 20 l 18 0 l -9 -12 Z",fill:"#8fa3b0",opacity:".8"}));
+  /* fixtures: WC, basin, shower, floor drain */
+  var fx=90;
+  gFix.appendChild(el("rect",{x:fx,y:floorY-34,width:34,height:34,rx:4,fill:"#2b3d4a",stroke:"#6b8697","stroke-width":"1.2"}));
+  gFix.appendChild(el("rect",{x:fx+6,y:floorY-46,width:22,height:12,rx:3,fill:"#3d5361",stroke:"#6b8697","stroke-width":"1"}));
+  gFix.appendChild(el("rect",{x:fx+40,y:floorY-4,width:70,height:4,fill:"#5b7484"}));
+  gFix.appendChild(el("rect",{x:fx+150,y:floorY-24,width:44,height:12,rx:3,fill:"#3d5361",stroke:"#6b8697","stroke-width":"1"}));
+  gFix.appendChild(el("rect",{x:fx+156,y:floorY-12,width:6,height:12,fill:"#5b7484"}));
+  gFix.appendChild(el("circle",{cx:fx+230,cy:floorY+2,r:5,fill:"#0f1a22",stroke:"#6b8697","stroke-width":"1.2"}));
+  /* branch pipe along the floor to the stack */
+  gPipeG.appendChild(el("rect",{x:fx+34,y:floorY-8,width:sx-fx-34,height:8,fill:"url(#gPipe)",stroke:"#a9bcc7","stroke-width":"1"}));
+  for(var i=0;i<4;i++){
+    var d=el("circle",{cx:fx+60+i*54,cy:floorY+3,r:1.8,fill:"#6aa9ff",opacity:".8"});
+    d.setAttribute("class","flow");
+    gPipeG.appendChild(d);
+  }
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(190, 30, ar(o.fu,0)+" وحدة · "+ar(o.Q,3)+" لتر/ث","#ffd08a","11");
+  lab(sx, ceilY-24, "تهوية Ø"+ar(o.vent,0),"#9fc7ff","9.5");
+  lab(sx-40, ceilY+52, "رأسية Ø"+ar(o.stack,0),"#dbe9f1","9.5","end");
+  lab(fx+20, floorY-58, "WC","#8fa3b0","9");
+  lab(fx+150, floorY-40, "حوض","#8fa3b0","9");
+  lab(190, floorY+30, "الفرع Ø"+ar(o.branch,0)+" مم · ميل ١:"+ar(o.slope,0),"#dbe9f1","10");
+}
+
+function drawTable(o){
+  var tb=$("detTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["الكراسي", ar(o.wc*6,0)+" وحدة", ar(o.wc,0)+" × ٦"],
+    ["الأحواض", ar(o.basin*2,0)+" وحدة", ar(o.basin,0)+" × ٢"],
+    ["البانيو/الدش", ar(o.bath*2,0)+" وحدة", ar(o.bath,0)+" × ٢"],
+    ["أحواض المطبخ", ar(o.sink*2,0)+" وحدة", ar(o.sink,0)+" × ٢"],
+    ["الأرضيات", ar(o.floor*2,0)+" وحدة", ar(o.floor,0)+" × ٢"],
+    ["الغسالات", ar(o.wm*3,0)+" وحدة", ar(o.wm,0)+" × ٣"],
+    ["مجموع المجموعة", ar(o.fuUnit,0)+" وحدة", "مجموع البنود"],
+    ["التكرار", ar(o.units,0)+" مرة", "عدد الشقق/الأدوار"],
+    ["الإجمالي", ar(o.fu,0)+" وحدة", ar(o.fuUnit,0)+" × "+ar(o.units,0)],
+    ["التصريف", ar(o.Q,2)+" لتر/ث", "٠٫١٥ × "+ar(o.fu,0)+"^٠٫٧٢"],
+    ["الفرع الرئيسي", "Ø "+ar(o.branch,0)+" مم", "من جدول وحدات المجموعة"],
+    ["الماسورة الرأسية", "Ø "+ar(o.stack,0)+" مم", "من جدول الوحدات الكلية"],
+    ["التهوية", "Ø "+ar(o.vent,0)+" مم", o.stack<=110? "٥٠ مم للمواسير لحد ١١٠" : "٧٥ مم لما الرأسية تكبر"],
+    ["الميل", "١ : "+ar(o.slope,0)+" = "+ar(o.cmPerM,2)+" سم/م", "١٠٠ ÷ "+ar(o.slope,0)]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec);
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("wc","wcN","wcV",0); pair("basin","basinN","basinV",0); pair("bath","bathN","bathV",0);
+pair("sink","sinkN","sinkV",0); pair("floor","floorN","floorV",0); pair("wm","wmN","wmV",0); pair("units","unitsN","unitsV",0);
+$("slope").addEventListener("change",function(){ compute(); beep(520,.07,.04); });
+
+var PRESETS={
+  bath:{wc:1,basin:1,bath:1,sink:0,floor:1,wm:0,units:1,slope:"60"},
+  flat:{wc:2,basin:2,bath:1,sink:1,floor:2,wm:1,units:1,slope:"60"},
+  floor:{wc:8,basin:8,bath:4,sink:4,floor:8,wm:4,units:1,slope:"60"},
+  building:{wc:8,basin:8,bath:4,sink:4,floor:8,wm:4,units:3,slope:"60"}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    ["wc","basin","bath","sink","floor","wm","units"].forEach(function(k){
+      $(k).value=p[k]; $(k+"N").value=p[k];
+      var v=$(k+"V"); if(v) v.textContent=ar(p[k],0);
+    });
+    $("slope").value=p.slope;
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
